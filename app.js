@@ -417,7 +417,18 @@ form.addEventListener('submit', (e) => {
   savePlans();
   planSheet.close(false);
   render();
+  refreshWidget();
 });
+// After a plan is saved (David, 2026-12-01): save it to GitHub straight away, then run the widget script
+// quietly (no "Widget connected" pop-up) so the widget has the key and the new plan.
+async function refreshWidget() {
+  if (!ios || !syncKey()) return;
+  clearTimeout(sync.timer);
+  while (sync.busy) await new Promise((r) => setTimeout(r, 150));
+  await syncNow();
+  if (sync.state !== 'ok') return;
+  location.href = `scriptable:///run/${encodeURIComponent('Call Time')}?key=${encodeURIComponent(syncKey())}&quiet=1`;
+}
 $('plan-delete').onclick = () => {
   if (!confirm(`Delete the plan for ${editing.what}?` + (editing.alarms ? ' Its alarms stay in the Clock app; turn them off there.' : ''))) return;
   plans = plans.filter((p) => p !== editing);

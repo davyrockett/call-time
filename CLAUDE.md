@@ -101,7 +101,9 @@ ready). Live: https://www.davyrockett.com/call-time/ See README.md.
   Key: `ct.sync-token` (Apps screen's "Save for every app"), else another app's key on the same site. Pruning past
   plans is not a change to save. The widget is a **Scriptable** script, master copy `widget/Call Time.js`, copied
   into Scriptable's iCloud Drive folder (`~/Library/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/`).
-  Settings > "Connect the widget" opens `scriptable:///run/Call%20Time?key=…`; the script keeps the key in Keychain.
+  "Connect the widget" (main screen, under Set alarms, since v12) opens `scriptable:///run/Call%20Time?key=…`; the script keeps
+  the key in Keychain. Saving a plan (new or edit, v13, David) saves to GitHub first, then opens the same link with
+  `&quiet=1` (no pop-up, no preview).
   Widget: relative countdown (no seconds), small/medium/Lock Screen; iOS decides refresh times, so new plans can
   take ~15 min to show. Test it in node with stand-ins for Scriptable's objects (no Scriptable on the Mac).
   The Apps screen's Call Time card + header line read `ct.plans` from the same site's storage.

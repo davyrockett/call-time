@@ -27,8 +27,13 @@ const ORANGE = Color.dynamic(new Color('#C4561F'), new Color('#F08A50'));
 
 /* ---------- the access key ---------- */
 const params = (args && args.queryParameters) || {};
+if (params.key) Keychain.set(KEY_NAME, params.key);
+// Call Time runs this with quiet=1 each time a plan is saved: just keep the key, no pop-up or preview.
+if (params.key && params.quiet) {
+  Script.complete();
+  return;
+}
 if (params.key) {
-  Keychain.set(KEY_NAME, params.key);
   const a = new Alert();
   a.title = 'Widget connected';
   a.message = 'Now add a Scriptable widget to your Home Screen or Lock Screen, tap it while editing, and choose "Call Time" as the Script.';
